@@ -21,9 +21,9 @@ public class GcdLcmMain {
         int count;
         
         try (Scanner sc = new Scanner(System.in)) {
-            a = readNaturalNumber(sc, "1つ目の自然数を入力してください: ");
-            b = readNaturalNumber(sc, "2つ目の自然数を入力してください: ");
-            count=readNaturalNumber(sc, "公倍数の表示個数を入力してください。: ");
+            a = readNaturalNumber(sc, "1つ目の自然数");
+            b = readNaturalNumber(sc, "2つ目の自然数: ");
+            count=readNaturalNumber(sc, "公倍数の表示個数");
         }
 
         System.out.println();
@@ -32,13 +32,13 @@ public class GcdLcmMain {
         try 
         {
             System.out.println("最大公約数: " + gcd(a, b));
-            System.out.println("公約数    : " + CommonDivisor(a, b));
+            System.out.println("公約数: " + CommonDivisor(a, b));
             System.out.println("最小公倍数: " + lcm(a, b));
-            System.out.println("公倍数    : " + CommonMultiple(a, b, count) + " ...");
+            System.out.println("公倍数: " + CommonMultiple(a, b, count) + " ...");
         } 
         catch (ArithmeticException e) 
         {
-            System.out.println("最小公倍数: int の範囲（" + Integer.MAX_VALUE + "）を超えるため計算できません。");
+            System.out.println("最小公倍数: int の範囲(" + Integer.MAX_VALUE + ")を超えるため計算できません。");
         }
     }
 }
