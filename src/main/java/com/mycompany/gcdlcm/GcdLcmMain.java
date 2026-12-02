@@ -32,9 +32,9 @@ public class GcdLcmMain {
         try 
         {
             System.out.println("Å‘åŒö–ñ”: " + gcd(a, b));
-            System.out.println("Œö–ñ”    : " + commonDivisor(a, b));
+            System.out.println("Œö–ñ”    : " + CommonDivisor(a, b));
             System.out.println("Å¬Œö”{”: " + lcm(a, b));
-            System.out.println("Œö”{”    : " + commonMultiples(a, b, count) + " ...");
+            System.out.println("Œö”{”    : " + CommonMultiple(a, b, count) + " ...");
         } 
         catch (ArithmeticException e) 
         {

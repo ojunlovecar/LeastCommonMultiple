@@ -84,7 +84,7 @@ public class GcdLcm
     }
 
     /** 公約数（最大公約数の約数）の一覧 */
-    public static List<Integer> commonDivisor(int a, int b) {
+    public static List<Integer> CommonDivisor(int a, int b) {
         int g = gcd(a, b);
         List<Integer> result = new ArrayList<>();
         // i * i <= g だと int でオーバーフローするため、i <= g / i で判定する
@@ -100,8 +100,8 @@ public class GcdLcm
         return result;
     }
 
-    /** 公倍数（最小公倍数の倍数）を count 個。int を超える手前で打ち切る */
-    public static List<Integer> commonMultiples(int a, int b, int setcount) {
+    /** 公倍数（最小公倍数の倍数）を setcount 個。int を超える手前で打ち切る */
+    public static List<Integer> CommonMultiple(int a, int b, int setcount) {
         int l = lcm(a, b);
         List<Integer> result = new ArrayList<>();
         for (int i = 1; i <= setcount; i++) {
