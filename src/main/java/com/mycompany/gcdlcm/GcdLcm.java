@@ -4,6 +4,9 @@
  */
 package com.mycompany.gcdlcm;
 
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -13,7 +16,7 @@ import java.util.Scanner;
 public class GcdLcm 
 {
     // 最大公約数を出力
-    public static int gcd(int a,int b)
+    public static int originalgcd(int a,int b)
     {
         while(b!=0)
         {
@@ -26,7 +29,7 @@ public class GcdLcm
     }
     
     // 最小公倍数を出力
-    public static int lcm(int a,int b)
+    public static int originallcm(int a,int b)
     {
         if(a==0 || b==0)
         {
@@ -46,50 +49,66 @@ public class GcdLcm
     // 自然数が入力されるまで繰り返し入力を求める
     public static int readNaturalNumber(Scanner sc, String prompt)
     {
-        while (true)
-        {
+         while (true) 
+         {
             System.out.print(prompt);
-            String line = sc.nextLine().trim();
-
-            try
-            {
-                int n = Integer.parseInt(line);
-
-                if (isNaturalNumber(n))
-                {
+            if (!sc.hasNextLine()) {
+                System.out.println("\n入力が終了しました。");
+                System.exit(0);
+            }
+            String s = sc.nextLine().trim();
+            try {
+                int n = Integer.parseInt(s);
+                if (n >= 1) {
                     return n;
                 }
-                System.out.println("自然数(1以上の整数)を入力してください。");
+            } catch (NumberFormatException e) {
+                // 整数として読み取れない場合は下で再入力を促す
             }
-            catch (NumberFormatException e)
-            {
-                System.out.println("整数を入力してください。");
-            }
+            System.out.println("自然数（1～" + Integer.MAX_VALUE + " の整数）を入力してください。");
         }
     }
     
-    // 素数かどうかを判定
-    public static boolean isPrime(int n)
-    {
-        if (n < 2 || n % 2 == 0)
-        {
-            // 1以下は素数ではない
-            // 2以外の偶数は素数ではない
-            return false;   
-        }
-        if (n == 2)
-        {
-            return true;    // 2は唯一の偶数の素数
-        }
+    /**
+     * @return  最大公約数（BigInteger の gcd メソッドを利用） */
+    public static int gcd(int a, int b) {
+        return BigInteger.valueOf(a).gcd(BigInteger.valueOf(b)).intValue();
+    }
 
-        // 3から√nまで、奇数だけで割ってみる
-        for (int i = 3; i <= n / i; i += 2)
-        {
-            if (n % i == 0)
-            {
-                return false;
+    // 最小公倍数。int の範囲を超える場合は ArithmeticException
+    public static int lcm(int a, int b) 
+    {
+        return Math.multiplyExact(a / gcd(a, b), b);
+    }
+
+    /** 公約数（最大公約数の約数）の一覧 */
+    public static List<Integer> commonDivisor(int a, int b) {
+        int g = gcd(a, b);
+        List<Integer> result = new ArrayList<>();
+        // i * i <= g だと int でオーバーフローするため、i <= g / i で判定する
+        for (int i = 1; i <= g / i; i++) {
+            if (g % i == 0) {
+                result.add(i);
+                if (i != g / i) {
+                    result.add(g / i);
+                }
             }
         }
-        return true;
+        result.sort(null);
+        return result;
+    }
+
+    /** 公倍数（最小公倍数の倍数）を count 個。int を超える手前で打ち切る */
+    public static List<Integer> commonMultiples(int a, int b, int setcount) {
+        int l = lcm(a, b);
+        List<Integer> result = new ArrayList<>();
+        for (int i = 1; i <= setcount; i++) {
+            try {
+                result.add(Math.multiplyExact(l, i));
+            } catch (ArithmeticException e) {
+                break;
+            }
+        }
+        return result;
     }
 }

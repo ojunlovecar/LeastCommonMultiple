@@ -5,6 +5,7 @@
 package com.mycompany.gcdlcm;
 
 // import static com.mycompany.gcdlcm.GcdLcm.*;
+import static com.mycompany.gcdlcm.GcdLcm.*;
 import java.util.Scanner;
 
 /**
@@ -15,19 +16,29 @@ public class GcdLcmMain {
 
     public static void main(String[] args) 
     {
-        try (Scanner sc = new Scanner(System.in))
-        {
-            int a = GcdLcm.readNaturalNumber(sc, "1‚Â–Ú‚Ì©‘R”: ");
-            int b = GcdLcm.readNaturalNumber(sc, "2‚Â–Ú‚Ì©‘R”: ");
-
-            System.out.println("Å‘åŒö–ñ”: " + GcdLcm.gcd(a, b));
-            System.out.println("Å¬Œö”{”: " + GcdLcm.lcm(a, b));
-            System.out.println(a + " ‚Í" + (GcdLcm.isPrime(a) ? "‘f”‚Å‚·" : "‘f”‚Å‚Í‚ ‚è‚Ü‚¹‚ñ"));
-System.out.println(b + " ‚Í" + (GcdLcm.isPrime(b) ? "‘f”‚Å‚·" : "‘f”‚Å‚Í‚ ‚è‚Ü‚¹‚ñ"));
+        int a;
+        int b;
+        int count;
+        
+        try (Scanner sc = new Scanner(System.in)) {
+            a = readNaturalNumber(sc, "1‚Â–Ú‚Ì©‘R”‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢: ");
+            b = readNaturalNumber(sc, "2‚Â–Ú‚Ì©‘R”‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢: ");
+            count=readNaturalNumber(sc, "Œö”{”‚Ì•\¦ŒÂ”‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B: ");
         }
-    }
 
-    static boolean isPrime(int n) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        System.out.println();
+
+
+        try 
+        {
+            System.out.println("Å‘åŒö–ñ”: " + gcd(a, b));
+            System.out.println("Œö–ñ”    : " + commonDivisor(a, b));
+            System.out.println("Å¬Œö”{”: " + lcm(a, b));
+            System.out.println("Œö”{”    : " + commonMultiples(a, b, count) + " ...");
+        } 
+        catch (ArithmeticException e) 
+        {
+            System.out.println("Å¬Œö”{”: int ‚Ì”ÍˆÍi" + Integer.MAX_VALUE + "j‚ğ’´‚¦‚é‚½‚ßŒvZ‚Å‚«‚Ü‚¹‚ñB");
+        }
     }
 }
