@@ -4,13 +4,15 @@
  */
 package com.mycompany.gcdlcm;
 
+import java.util.Scanner;
+
 /**
  *
  * @author okjun
  */
 public class GcdLcm 
 {
-    // æœ€å¤§å…¬ç´„æ•°ã‚’å‡ºåŠ›
+    // Å‘åŒö–ñ”‚ğo—Í
     public static int gcd(int a,int b)
     {
         while(b!=0)
@@ -23,7 +25,7 @@ public class GcdLcm
         return a;
     }
     
-    // æœ€å°å…¬å€æ•°ã‚’å‡ºåŠ›
+    // Å¬Œö”{”‚ğo—Í
     public static int lcm(int a,int b)
     {
         if(a==0 || b==0)
@@ -31,8 +33,63 @@ public class GcdLcm
             return 0;
         }
         
-        //ã‚ªãƒ¼ãƒãƒ¼ãƒ•ãƒ­ãƒ¼å¯¾ç­–ã§ã€å·¦ã‹ã‚‰é †ã«è¨ˆç®—ã›ãšã€aã¨gcd(a,b)*bã«åˆ†ã‘ãŸã€‚
-        return a/(gcd(a,b)*b);  
+        //ƒI[ƒo[ƒtƒ[‘Îô‚ÅA¶‚©‚ç‡‚ÉŒvZ‚¹‚¸Aa‚Ægcd(a,b)*b‚É•ª‚¯‚½B
+        return a/gcd(a,b)*b;  
     }
     
+     // ©‘R”(1ˆÈã‚Ì®”)‚©‚Ç‚¤‚©‚ğ”»’è
+    public static boolean isNaturalNumber(int n)
+    {
+        return n >= 1;
+    }
+
+    // ©‘R”‚ª“ü—Í‚³‚ê‚é‚Ü‚ÅŒJ‚è•Ô‚µ“ü—Í‚ğ‹‚ß‚é
+    public static int readNaturalNumber(Scanner sc, String prompt)
+    {
+        while (true)
+        {
+            System.out.print(prompt);
+            String line = sc.nextLine().trim();
+
+            try
+            {
+                int n = Integer.parseInt(line);
+
+                if (isNaturalNumber(n))
+                {
+                    return n;
+                }
+                System.out.println("©‘R”(1ˆÈã‚Ì®”)‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B");
+            }
+            catch (NumberFormatException e)
+            {
+                System.out.println("®”‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B");
+            }
+        }
+    }
+    
+    // ‘f”‚©‚Ç‚¤‚©‚ğ”»’è
+    public static boolean isPrime(int n)
+    {
+        if (n < 2 || n % 2 == 0)
+        {
+            // 1ˆÈ‰º‚Í‘f”‚Å‚Í‚È‚¢
+            // 2ˆÈŠO‚Ì‹ô”‚Í‘f”‚Å‚Í‚È‚¢
+            return false;   
+        }
+        if (n == 2)
+        {
+            return true;    // 2‚Í—Bˆê‚Ì‹ô”‚Ì‘f”
+        }
+
+        // 3‚©‚çãn‚Ü‚ÅAŠï”‚¾‚¯‚ÅŠ„‚Á‚Ä‚İ‚é
+        for (int i = 3; i <= n / i; i += 2)
+        {
+            if (n % i == 0)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
 }
