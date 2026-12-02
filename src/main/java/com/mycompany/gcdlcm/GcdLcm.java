@@ -52,17 +52,19 @@ public class GcdLcm
          while (true) 
          {
             System.out.print(prompt);
-            if (!sc.hasNextLine()) {
+            if (!sc.hasNextLine()) 
+            {
                 System.out.println("\n入力が終了しました。");
                 System.exit(0);
             }
             String s = sc.nextLine().trim();
             try {
-                int n = Integer.parseInt(s);
-                if (n >= 1) {
+                int n = Integer.parseInt(s);    //文字列型である自然数をint型に変換
+                if (isNaturalNumber(n)) {
                     return n;
                 }
-            } catch (NumberFormatException e) {
+            } catch (NumberFormatException e) 
+            {
                 // 整数として読み取れない場合は下で再入力を促す
             }
             System.out.println("自然数（1～" + Integer.MAX_VALUE + " の整数）を入力してください。");
@@ -70,12 +72,12 @@ public class GcdLcm
     }
     
     /**
-     * @return  最大公約数（BigInteger の gcd メソッドを利用） */
+     * @return  最大公約数（BigIntegerクラスのgcd メソッドを利用） */
     public static int gcd(int a, int b) {
         return BigInteger.valueOf(a).gcd(BigInteger.valueOf(b)).intValue();
     }
 
-    // 最小公倍数。int の範囲を超える場合は ArithmeticException
+    // 最小公倍数。int の範囲を超える場合はArithmeticExceptionを表示
     public static int lcm(int a, int b) 
     {
         return Math.multiplyExact(a / gcd(a, b), b);
