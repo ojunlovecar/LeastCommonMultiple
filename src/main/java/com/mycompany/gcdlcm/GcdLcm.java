@@ -15,8 +15,39 @@ import java.util.Scanner;
  */
 public class GcdLcm 
 {
-    // Å‘åŒö–ñ”‚ğo—Í
-    public static int originalgcd(int a,int b)
+    // è‡ªç„¶æ•°(1ä»¥ä¸Šã®æ•´æ•°)ã‹ã©ã†ã‹ã‚’åˆ¤å®š
+    public static boolean isNaturalNumber(int n)
+    {
+        return n >= 1;
+    }
+
+    // è‡ªç„¶æ•°ãŒå…¥åŠ›ã•ã‚Œã‚‹ã¾ã§ç¹°ã‚Šè¿”ã—å…¥åŠ›ã‚’æ±‚ã‚ã‚‹
+    public static int readNaturalNumber(Scanner sc, String prompt)
+    {
+         while (true) 
+         {
+            System.out.print(prompt);
+            if (!sc.hasNextLine()) 
+            {
+                System.out.println("\nå…¥åŠ›ãŒçµ‚äº†ã—ã¾ã—ãŸã€‚");
+                System.exit(0);
+            }
+            String s = sc.nextLine().trim();
+            try {
+                int n = Integer.parseInt(s);    //æ–‡å­—åˆ—å‹ã§ã‚ã‚‹è‡ªç„¶æ•°ã‚’intå‹ã«å¤‰æ›
+                if (isNaturalNumber(n)) {
+                    return n;
+                }
+            } catch (NumberFormatException e) 
+            {
+                // æ•´æ•°ã¨ã—ã¦èª­ã¿å–ã‚Œãªã„å ´åˆã¯ä¸‹ã§å†å…¥åŠ›ã‚’ä¿ƒã™
+            }
+            System.out.println("è‡ªç„¶æ•°ï¼ˆ1ã€œ" + Integer.MAX_VALUE + " ã®æ•´æ•°ï¼‰ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„ã€‚");
+        }
+    }
+    
+    // æœ€å¤§å…¬ç´„æ•°(ç‹¬è‡ªç‰ˆ)ã‚’å‡ºåŠ›
+    public static int originalGcd(int a,int b)
     {
         while(b!=0)
         {
@@ -28,66 +59,36 @@ public class GcdLcm
         return a;
     }
     
-    // Å¬Œö”{”‚ğo—Í
-    public static int originallcm(int a,int b)
+    // æœ€å°å…¬å€æ•°(ç‹¬è‡ªç‰ˆ)ã‚’å‡ºåŠ›
+    public static int originalLcm(int a,int b)
     {
         if(a==0 || b==0)
         {
             return 0;
         }
         
-        //ƒI[ƒo[ƒtƒ[‘Îô‚ÅA¶‚©‚ç‡‚ÉŒvZ‚¹‚¸Aa‚Ægcd(a,b)*b‚É•ª‚¯‚½B
+        //ã‚ªãƒ¼ãƒãƒ¼ãƒ•ãƒ­ãƒ¼å¯¾ç­–ã§ã€å·¦ã‹ã‚‰é †ã«è¨ˆç®—ã›ãšã€aã¨gcd(a,b)*bã«åˆ†ã‘ãŸã€‚
         return a/gcd(a,b)*b;  
     }
-    
-     // ©‘R”(1ˆÈã‚Ì®”)‚©‚Ç‚¤‚©‚ğ”»’è
-    public static boolean isNaturalNumber(int n)
-    {
-        return n >= 1;
-    }
-
-    // ©‘R”‚ª“ü—Í‚³‚ê‚é‚Ü‚ÅŒJ‚è•Ô‚µ“ü—Í‚ğ‹‚ß‚é
-    public static int readNaturalNumber(Scanner sc, String prompt)
-    {
-         while (true) 
-         {
-            System.out.print(prompt);
-            if (!sc.hasNextLine()) 
-            {
-                System.out.println("\n“ü—Í‚ªI—¹‚µ‚Ü‚µ‚½B");
-                System.exit(0);
-            }
-            String s = sc.nextLine().trim();
-            try {
-                int n = Integer.parseInt(s);    //•¶š—ñŒ^‚Å‚ ‚é©‘R”‚ğintŒ^‚É•ÏŠ·
-                if (isNaturalNumber(n)) {
-                    return n;
-                }
-            } catch (NumberFormatException e) 
-            {
-                // ®”‚Æ‚µ‚Ä“Ç‚İæ‚ê‚È‚¢ê‡‚Í‰º‚ÅÄ“ü—Í‚ğ‘£‚·
-            }
-            System.out.println("©‘R”i1`" + Integer.MAX_VALUE + " ‚Ì®”j‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B");
-        }
-    }
-    
+        
     /**
-     * @return  Å‘åŒö–ñ”iBigIntegerƒNƒ‰ƒX‚Ìgcd ƒƒ\ƒbƒh‚ğ—˜—pj */
+     * @return  æœ€å¤§å…¬ç´„æ•°ï¼ˆBigIntegerã‚¯ãƒ©ã‚¹ã®gcd ãƒ¡ã‚½ãƒƒãƒ‰ã‚’åˆ©ç”¨ï¼‰â†æ—¢å­˜é–¢æ•°ã‚’åˆ©ç”¨ */
     public static int gcd(int a, int b) {
         return BigInteger.valueOf(a).gcd(BigInteger.valueOf(b)).intValue();
     }
 
-    // Å¬Œö”{”Bint ‚Ì”ÍˆÍ‚ğ’´‚¦‚éê‡‚ÍArithmeticException‚ğ•\¦
+    // æœ€å°å…¬å€æ•°ã€‚int ã®ç¯„å›²ã‚’è¶…ãˆã‚‹å ´åˆã¯ArithmeticExceptionã‚’è¡¨ç¤º
+    //æ—¢å­˜é–¢æ•°ã‚’åˆ©ç”¨
     public static int lcm(int a, int b) 
     {
         return Math.multiplyExact(a / gcd(a, b), b);
     }
 
-    /** Œö–ñ”iÅ‘åŒö–ñ”‚Ì–ñ”j‚Ìˆê—— */
+    /** å…¬ç´„æ•°ã®è¡¨ç¤º */
     public static List<Integer> CommonDivisor(int a, int b) {
         int g = gcd(a, b);
         List<Integer> result = new ArrayList<>();
-        // i * i <= g ‚¾‚Æ int ‚ÅƒI[ƒo[ƒtƒ[‚·‚é‚½‚ßAi <= g / i ‚Å”»’è‚·‚é
+        // i * i <= g ã ã¨ int ã§ã‚ªãƒ¼ãƒãƒ¼ãƒ•ãƒ­ãƒ¼ã™ã‚‹ãŸã‚ã€i <= g / i ã§åˆ¤å®šã™ã‚‹
         for (int i = 1; i <= g / i; i++) {
             if (g % i == 0) {
                 result.add(i);
@@ -100,7 +101,7 @@ public class GcdLcm
         return result;
     }
 
-    /** Œö”{”iÅ¬Œö”{”‚Ì”{”j‚ğ setcount ŒÂBint ‚ğ’´‚¦‚éè‘O‚Å‘Å‚¿Ø‚é */
+    /** å…¬å€æ•°ã‚’setcountå€‹åˆ†è¡¨ç¤ºã€‚intã®ç¯„å›²ã‚’è¶…ãˆã‚‹æ‰‹å‰ã§æ‰“ã¡åˆ‡ã‚‹ */
     public static List<Integer> CommonMultiple(int a, int b, int setcount) {
         int l = lcm(a, b);
         List<Integer> result = new ArrayList<>();

@@ -21,9 +21,9 @@ public class GcdLcmMain {
         int count;
         
         try (Scanner sc = new Scanner(System.in)) {
-            a = readNaturalNumber(sc, "1‚Â–Ú‚Ì©‘R”:");
-            b = readNaturalNumber(sc, "2‚Â–Ú‚Ì©‘R”: ");
-            count=readNaturalNumber(sc, "Œö”{”‚Ì•\¦ŒÂ”:");
+            a = readNaturalNumber(sc, "1ã¤ç›®ã®è‡ªç„¶æ•°:");
+            b = readNaturalNumber(sc, "2ã¤ç›®ã®è‡ªç„¶æ•°: ");
+            count=readNaturalNumber(sc, "å…¬å€æ•°ã®è¡¨ç¤ºå€‹æ•°:");
         }
 
         System.out.println();
@@ -31,14 +31,16 @@ public class GcdLcmMain {
 
         try 
         {
-            System.out.println("Å‘åŒö–ñ”: " + gcd(a, b));
-            System.out.println("Œö–ñ”: " + CommonDivisor(a, b));
-            System.out.println("Å¬Œö”{”: " + lcm(a, b));
-            System.out.println("Œö”{”: " + CommonMultiple(a, b, count) + " ...");
+            System.out.println("æœ€å¤§å…¬ç´„æ•°(ç‹¬è‡ª)"+originalGcd(a,b));
+            System.out.println("æœ€å¤§å…¬ç´„æ•°(æ—¢å­˜):" + gcd(a, b));
+            System.out.println("å…¬ç´„æ•°: " + CommonDivisor(a, b));
+            System.out.println("æœ€å°å…¬å€æ•°(ç‹¬è‡ª):"+originalLcm(a,b));
+            System.out.println("æœ€å°å…¬å€æ•°(æ—¢å­˜):" + lcm(a, b));
+            System.out.println("å…¬å€æ•°: " + CommonMultiple(a, b, count) + " ...");
         } 
         catch (ArithmeticException e) 
         {
-            System.out.println("Å¬Œö”{”: int ‚Ì”ÍˆÍ(" + Integer.MAX_VALUE + ")‚ğ’´‚¦‚é‚½‚ßŒvZ‚Å‚«‚Ü‚¹‚ñB");
+            System.out.println("æœ€å°å…¬å€æ•°: int ã®ç¯„å›²(" + Integer.MAX_VALUE + ")ã‚’è¶…ãˆã‚‹ãŸã‚è¨ˆç®—ã§ãã¾ã›ã‚“ã€‚");
         }
     }
 }
