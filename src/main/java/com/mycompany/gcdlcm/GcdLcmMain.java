@@ -21,9 +21,9 @@ public class GcdLcmMain {
         int count;
         
         try (Scanner sc = new Scanner(System.in)) {
-            a = readNaturalNumber(sc, "1つ目の自然数");
+            a = readNaturalNumber(sc, "1つ目の自然数:");
             b = readNaturalNumber(sc, "2つ目の自然数: ");
-            count=readNaturalNumber(sc, "公倍数の表示個数");
+            count=readNaturalNumber(sc, "公倍数の表示個数:");
         }
 
         System.out.println();
